@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Cursor Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="min-h-screen demo-root overflow-x-hidden bg-gray-900 text-white">
+<style>
+      .cursor-hover:hover { cursor: none; }
+      .magnetic:hover { transform: scale(1.1); }
+      .reveal:hover span { transform: translateY(0); }
+      .reveal span { transform: translateY(100%); transition: transform 0.3s; }
+    </style>
+<header class="max-w-6xl mx-auto px-8 py-8"><nav class="relative flex justify-between items-center "><span class="text-2xl font-bold magnetic transition-transform">STUDIO</span><div class="hidden sm:flex items-center gap-4 magnetic transition-transform hover:text-pink-500"><a href="#" class="hover:opacity-80 transition-opacity">Work</a><a href="#" class="hover:opacity-80 transition-opacity">About</a><a href="#" class="hover:opacity-80 transition-opacity">Contact</a></div><button class="sm:hidden p-2" aria-label="Toggle menu" style="color: white;"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav></header>
+<main class="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-24"><div class="text-4xl sm:text-5xl md:text-7xl font-bold mb-8 leading-tight">We create<br><span class="text-gray-900" style="text-shadow: rgb(255, 255, 255) -1px -1px 0px, rgb(255, 255, 255) 1px -1px 0px, rgb(255, 255, 255) -1px 1px 0px, rgb(255, 255, 255) 1px 1px 0px, rgb(255, 255, 255) -2px 0px 0px, rgb(255, 255, 255) 2px 0px 0px, rgb(255, 255, 255) 0px -2px 0px, rgb(255, 255, 255) 0px 2px 0px;">experiences</span><br>that matter</div><p class="text-xl text-gray-400 max-w-xl mb-12">A creative agency specializing in digital experiences, brand identity, and interactive design.</p><div class="inline-block"><button class="group px-8 py-4 border-2 border-white rounded-full magnetic transition-all hover:bg-white hover:text-gray-900 overflow-hidden"><span class="flex items-center gap-2">View Our Work<span class="group-hover:translate-x-2 transition-transform">→</span></span></button></div></main>
+<section class="max-w-6xl mx-auto px-8 py-16"><div class="grid md:grid-cols-2 gap-8"><div class="group p-8 border border-gray-800 rounded-2xl cursor-none cursor-hover magnetic transition-all hover:border-pink-500 hover:bg-pink-500/10"><p class="text-gray-500 text-sm mb-2">Digital Experience</p><h3 class="text-2xl font-bold group-hover:text-pink-500 transition-colors">Nike Campaign</h3><div class="mt-4 overflow-hidden reveal"><span class="inline-block text-pink-500">View Project →</span></div></div><div class="group p-8 border border-gray-800 rounded-2xl cursor-none cursor-hover magnetic transition-all hover:border-pink-500 hover:bg-pink-500/10"><p class="text-gray-500 text-sm mb-2">Brand Identity</p><h3 class="text-2xl font-bold group-hover:text-pink-500 transition-colors">Spotify Redesign</h3><div class="mt-4 overflow-hidden reveal"><span class="inline-block text-pink-500">View Project →</span></div></div><div class="group p-8 border border-gray-800 rounded-2xl cursor-none cursor-hover magnetic transition-all hover:border-pink-500 hover:bg-pink-500/10"><p class="text-gray-500 text-sm mb-2">Interactive</p><h3 class="text-2xl font-bold group-hover:text-pink-500 transition-colors">Apple Launch</h3><div class="mt-4 overflow-hidden reveal"><span class="inline-block text-pink-500">View Project →</span></div></div><div class="group p-8 border border-gray-800 rounded-2xl cursor-none cursor-hover magnetic transition-all hover:border-pink-500 hover:bg-pink-500/10"><p class="text-gray-500 text-sm mb-2">Animation</p><h3 class="text-2xl font-bold group-hover:text-pink-500 transition-colors">Google Doodle</h3><div class="mt-4 overflow-hidden reveal"><span class="inline-block text-pink-500">View Project →</span></div></div></div></section>
+</div>
+</body>
+</html>

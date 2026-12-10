@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactile Digital / Deformable UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="min-h-screen demo-root" style="background: linear-gradient(rgb(232, 244, 248) 0%, rgb(255, 245, 245) 100%);">
+<style>
+      .squishy:active { transform: scale(0.95); }
+      .squishy { transition: transform 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+      .bouncy:hover { animation: bounce 0.5s; }
+      @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+<header class="max-w-md mx-auto px-6 py-6"><div class="flex justify-between items-center"><div class="text-2xl font-bold" style="color: rgb(255, 107, 107);">Bounce</div><div class="w-10 h-10 rounded-full squishy cursor-pointer" style="background: linear-gradient(135deg, rgb(255, 107, 107), rgb(255, 230, 109)); box-shadow: rgba(255, 107, 107, 0.3) 0px 4px 12px;"></div></div></header>
+<main class="max-w-md mx-auto px-6 py-4 space-y-4"><div class="p-6 rounded-3xl squishy cursor-pointer" style="background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 30px, rgba(0, 0, 0, 0.05) 0px -4px 0px inset;"><div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 rounded-full bouncy" style="background: linear-gradient(135deg, rgb(135, 206, 235), rgb(78, 205, 196));"></div><div><p class="font-semibold">Jamie Park</p><p class="text-sm text-gray-500">2 hours ago</p></div></div><p class="text-gray-800 mb-4">Just discovered this amazing coffee shop! The vibes are immaculate ✨☕</p><div class="flex gap-3"><button class="px-4 py-2 rounded-full flex items-center gap-2 squishy" style="background: rgb(245, 245, 245);"><span class="bouncy inline-block">❤️</span><span class="text-sm text-gray-600">42</span></button><button class="px-4 py-2 rounded-full flex items-center gap-2 squishy" style="background: rgb(245, 245, 245);"><span class="bouncy inline-block">💬</span><span class="text-sm text-gray-600">8</span></button><button class="px-4 py-2 rounded-full flex items-center gap-2 squishy" style="background: rgb(245, 245, 245);"><span class="bouncy inline-block">🔄</span><span class="text-sm text-gray-600">3</span></button></div></div><div class="p-6 rounded-3xl squishy cursor-pointer" style="background: linear-gradient(135deg, rgb(255, 230, 109), rgb(255, 107, 107)); box-shadow: rgba(255, 230, 109, 0.3) 0px 10px 30px;"><p class="text-white font-semibold mb-2">🎉 Weekend Challenge!</p><p class="text-white/90">Share 3 things that made you smile today</p><button class="mt-4 px-6 py-3 bg-white rounded-full font-semibold squishy" style="color: rgb(255, 107, 107);">Join Challenge</button></div><div class="grid grid-cols-3 gap-3"><button class="aspect-square rounded-2xl flex items-center justify-center text-3xl squishy bouncy" style="background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.08) 0px 6px 20px;">🎨</button><button class="aspect-square rounded-2xl flex items-center justify-center text-3xl squishy bouncy" style="background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.08) 0px 6px 20px;">📸</button><button class="aspect-square rounded-2xl flex items-center justify-center text-3xl squishy bouncy" style="background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.08) 0px 6px 20px;">🎵</button></div></main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white px-8 py-4"><div class="max-w-md mx-auto flex justify-around"><button class="w-12 h-12 rounded-full flex items-center justify-center text-xl squishy bouncy ">🏠</button><button class="w-12 h-12 rounded-full flex items-center justify-center text-xl squishy bouncy ">🔍</button><button class="w-12 h-12 rounded-full flex items-center justify-center text-xl squishy bouncy text-white" style="background: linear-gradient(135deg, rgb(255, 107, 107), rgb(255, 230, 109)); box-shadow: rgba(255, 107, 107, 0.4) 0px 4px 12px;">➕</button><button class="w-12 h-12 rounded-full flex items-center justify-center text-xl squishy bouncy ">💬</button><button class="w-12 h-12 rounded-full flex items-center justify-center text-xl squishy bouncy ">👤</button></div></nav>
+</div>
+</body>
+</html>

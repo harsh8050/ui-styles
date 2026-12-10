@@ -4,43 +4,395 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UI Styles</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
   <style>
-    :root { --bg:#f7f6f2; --ink:#111; --muted:#666; --rule:#e2e0da; --card:#fff; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#141414; --ink:#f2f2f2; --muted:#a0a0a0; --rule:#2a2a2a; --card:#1c1c1c; } }
+    :root { --bg:#f7f6f2; --ink:#111; --muted:#6b6b6b; --rule:#e2e0da; --card:#fff; --chip:#fff; --chip-on:#111; --chip-on-ink:#fff; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141414; --ink:#f2f2f2; --muted:#a0a0a0; --rule:#2b2b2b; --card:#1c1c1c; --chip:#1c1c1c; --chip-on:#f2f2f2; --chip-on-ink:#111; } }
     * { box-sizing: border-box; margin: 0; }
-    body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; padding: 48px 16px; }
-    main { max-width: 1100px; margin: 0 auto; }
-    h1 { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
-    p.lead { color: var(--muted); margin: 8px 0 32px; }
-    h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    a.card { display: block; color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; transition: transform .15s; }
-    a.card:hover { transform: translateY(-2px); }
-    .thumb { height: 200px; overflow: hidden; position: relative; border-bottom: 1px solid var(--rule); }
-    .thumb iframe { width: 1280px; height: 800px; border: 0; transform: scale(.25); transform-origin: 0 0; pointer-events: none; position: absolute; top: 0; left: 0; }
-    @media (min-width: 0) { .thumb iframe { transform: scale(var(--s, .27)); } }
-    .meta { padding: 14px 16px; }
-    .meta b { display: block; font-weight: 600; }
-    .meta span { font-size: 13px; color: var(--muted); }
+    body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; padding: 48px 16px 80px; }
+    main { max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -.03em; }
+    .lead { color: var(--muted); margin: 8px 0 28px; max-width: 640px; line-height: 1.5; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; position: sticky; top: 0; background: var(--bg); padding: 12px 0; z-index: 5; }
+    input[type=search] { flex: 1 1 240px; font: inherit; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink); cursor: pointer; }
+    .chip[aria-pressed=true] { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on); }
+    h2 { display: flex; gap: 10px; align-items: baseline; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 36px 0 14px; font-weight: 600; }
+    h2 span { font-variant-numeric: tabular-nums; } h2 em { font-style: normal; opacity: .6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    a.card { display: block; color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+    a.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    a.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .thumb { aspect-ratio: 16 / 10; overflow: hidden; position: relative; border-bottom: 1px solid var(--rule); background: var(--bg); }
+    .thumb iframe { width: 1280px; height: 800px; border: 0; transform: scale(var(--s, .22)); transform-origin: 0 0; pointer-events: none; position: absolute; inset: 0 auto auto 0; }
+    .meta { padding: 12px 14px 14px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; }
+    .num { grid-row: span 2; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+    .meta b { font-weight: 600; }
+    .tag { font-size: 13px; color: var(--muted); }
+    .empty { color: var(--muted); padding: 40px 0; display: none; }
+    @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
   </style>
 </head>
 <body>
 <main>
   <h1>UI Styles</h1>
-  <p class="lead">Live, standalone HTML/CSS versions of UI design styles. Open any card to see the full page.</p>
-
-  <h2>01 · Modern SaaS</h2>
-  <div class="grid">
-    <a class="card" href="styles/01-minimalism-swiss-style/index.html"><div class="thumb"><iframe src="styles/01-minimalism-swiss-style/index.html" loading="lazy" tabindex="-1" title="Minimalism &amp; Swiss Style preview"></iframe></div><div class="meta"><b>Minimalism &amp; Swiss Style</b><span>Grid, sans-serif, white space</span></div></a>
-    <a class="card" href="styles/02-neumorphism/index.html"><div class="thumb"><iframe src="styles/02-neumorphism/index.html" loading="lazy" tabindex="-1" title="Neumorphism preview"></iframe></div><div class="meta"><b>Neumorphism</b><span>Soft extruded shadows</span></div></a>
-    <a class="card" href="styles/03-glassmorphism/index.html"><div class="thumb"><iframe src="styles/03-glassmorphism/index.html" loading="lazy" tabindex="-1" title="Glassmorphism preview"></iframe></div><div class="meta"><b>Glassmorphism</b><span>Frosted glass, blur, gradients</span></div></a>
+  <p class="lead">67 UI design styles, each as a standalone HTML/CSS page. Open a card to see the full page.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search styles, e.g. glass, retro, dashboard" aria-label="Search styles">
+    <div class="chips" role="group" aria-label="Category">
+      <button class="chip" aria-pressed="true" data-cat="">All</button>
+      <button class="chip" aria-pressed="false" data-cat="Modern SaaS">Modern SaaS</button>
+      <button class="chip" aria-pressed="false" data-cat="Retro &amp; Nostalgia">Retro &amp; Nostalgia</button>
+      <button class="chip" aria-pressed="false" data-cat="Gaming &amp; Entertainment">Gaming &amp; Entertainment</button>
+      <button class="chip" aria-pressed="false" data-cat="Accessibility &amp; Ethical">Accessibility &amp; Ethical</button>
+      <button class="chip" aria-pressed="false" data-cat="Experimental &amp; Artistic">Experimental &amp; Artistic</button>
+      <button class="chip" aria-pressed="false" data-cat="Nature &amp; Organic">Nature &amp; Organic</button>
+      <button class="chip" aria-pressed="false" data-cat="Motion &amp; Interactive">Motion &amp; Interactive</button>
+      <button class="chip" aria-pressed="false" data-cat="Futuristic &amp; Tech">Futuristic &amp; Tech</button>
+      <button class="chip" aria-pressed="false" data-cat="Landing Page Styles">Landing Page Styles</button>
+      <button class="chip" aria-pressed="false" data-cat="BI &amp; Analytics">BI &amp; Analytics</button>
+    </div>
   </div>
+    <section class="cat" data-cat="Modern SaaS">
+      <h2><span>01</span> Modern SaaS <em>14</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/01-minimalism-swiss-style/" data-name="minimalism &amp; swiss style clean, simple, spacious modern saas">
+        <div class="thumb"><iframe src="styles/01-minimalism-swiss-style/" loading="lazy" tabindex="-1" aria-hidden="true" title="Minimalism &amp; Swiss Style preview"></iframe></div>
+        <div class="meta"><span class="num">01</span><b>Minimalism &amp; Swiss Style</b><span class="tag">Clean, Simple, Spacious</span></div>
+      </a>
+      <a class="card" href="styles/02-neumorphism/" data-name="neumorphism soft ui, embossed, debossed modern saas">
+        <div class="thumb"><iframe src="styles/02-neumorphism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Neumorphism preview"></iframe></div>
+        <div class="meta"><span class="num">02</span><b>Neumorphism</b><span class="tag">Soft UI, Embossed, Debossed</span></div>
+      </a>
+      <a class="card" href="styles/03-glassmorphism/" data-name="glassmorphism frosted glass, transparent, blurred background modern saas">
+        <div class="thumb"><iframe src="styles/03-glassmorphism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Glassmorphism preview"></iframe></div>
+        <div class="meta"><span class="num">03</span><b>Glassmorphism</b><span class="tag">Frosted glass, Transparent, Blurred background</span></div>
+      </a>
+      <a class="card" href="styles/04-vibrant-block-based/" data-name="vibrant &amp; block-based bold, energetic, playful modern saas">
+        <div class="thumb"><iframe src="styles/04-vibrant-block-based/" loading="lazy" tabindex="-1" aria-hidden="true" title="Vibrant &amp; Block-based preview"></iframe></div>
+        <div class="meta"><span class="num">04</span><b>Vibrant &amp; Block-based</b><span class="tag">Bold, Energetic, Playful</span></div>
+      </a>
+      <a class="card" href="styles/05-dark-mode-oled/" data-name="dark mode (oled) dark theme, low light, high contrast modern saas">
+        <div class="thumb"><iframe src="styles/05-dark-mode-oled/" loading="lazy" tabindex="-1" aria-hidden="true" title="Dark Mode (OLED) preview"></iframe></div>
+        <div class="meta"><span class="num">05</span><b>Dark Mode (OLED)</b><span class="tag">Dark theme, Low light, High contrast</span></div>
+      </a>
+      <a class="card" href="styles/06-claymorphism/" data-name="claymorphism soft 3d, chunky, playful modern saas">
+        <div class="thumb"><iframe src="styles/06-claymorphism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Claymorphism preview"></iframe></div>
+        <div class="meta"><span class="num">06</span><b>Claymorphism</b><span class="tag">Soft 3D, Chunky, Playful</span></div>
+      </a>
+      <a class="card" href="styles/07-aurora-ui/" data-name="aurora ui vibrant gradients, smooth blend, northern lights effect modern saas">
+        <div class="thumb"><iframe src="styles/07-aurora-ui/" loading="lazy" tabindex="-1" aria-hidden="true" title="Aurora UI preview"></iframe></div>
+        <div class="meta"><span class="num">07</span><b>Aurora UI</b><span class="tag">Vibrant gradients, Smooth blend, Northern Lights effect</span></div>
+      </a>
+      <a class="card" href="styles/08-flat-design/" data-name="flat design 2d, minimalist, bold colors modern saas">
+        <div class="thumb"><iframe src="styles/08-flat-design/" loading="lazy" tabindex="-1" aria-hidden="true" title="Flat Design preview"></iframe></div>
+        <div class="meta"><span class="num">08</span><b>Flat Design</b><span class="tag">2D, Minimalist, Bold colors</span></div>
+      </a>
+      <a class="card" href="styles/09-soft-ui-evolution/" data-name="soft ui evolution evolved soft ui, better contrast, modern aesthetics modern saas">
+        <div class="thumb"><iframe src="styles/09-soft-ui-evolution/" loading="lazy" tabindex="-1" aria-hidden="true" title="Soft UI Evolution preview"></iframe></div>
+        <div class="meta"><span class="num">09</span><b>Soft UI Evolution</b><span class="tag">Evolved soft UI, Better contrast, Modern aesthetics</span></div>
+      </a>
+      <a class="card" href="styles/10-bento-box-grid/" data-name="bento box grid modular cards, asymmetric grid, varied sizes modern saas">
+        <div class="thumb"><iframe src="styles/10-bento-box-grid/" loading="lazy" tabindex="-1" aria-hidden="true" title="Bento Box Grid preview"></iframe></div>
+        <div class="meta"><span class="num">10</span><b>Bento Box Grid</b><span class="tag">Modular cards, Asymmetric grid, Varied sizes</span></div>
+      </a>
+      <a class="card" href="styles/11-dimensional-layering/" data-name="dimensional layering depth, overlapping, z-index modern saas">
+        <div class="thumb"><iframe src="styles/11-dimensional-layering/" loading="lazy" tabindex="-1" aria-hidden="true" title="Dimensional Layering preview"></iframe></div>
+        <div class="meta"><span class="num">11</span><b>Dimensional Layering</b><span class="tag">Depth, Overlapping, Z-index</span></div>
+      </a>
+      <a class="card" href="styles/12-swiss-modernism-2/" data-name="swiss modernism 2.0 grid system, helvetica, modular modern saas">
+        <div class="thumb"><iframe src="styles/12-swiss-modernism-2/" loading="lazy" tabindex="-1" aria-hidden="true" title="Swiss Modernism 2.0 preview"></iframe></div>
+        <div class="meta"><span class="num">12</span><b>Swiss Modernism 2.0</b><span class="tag">Grid system, Helvetica, Modular</span></div>
+      </a>
+      <a class="card" href="styles/13-bento-grids/" data-name="bento grids apple-style, modular, cards modern saas">
+        <div class="thumb"><iframe src="styles/13-bento-grids/" loading="lazy" tabindex="-1" aria-hidden="true" title="Bento Grids preview"></iframe></div>
+        <div class="meta"><span class="num">13</span><b>Bento Grids</b><span class="tag">Apple-style, Modular, Cards</span></div>
+      </a>
+      <a class="card" href="styles/14-editorial-grid-magazine/" data-name="editorial grid / magazine magazine layout, asymmetric grid, editorial typography modern saas">
+        <div class="thumb"><iframe src="styles/14-editorial-grid-magazine/" loading="lazy" tabindex="-1" aria-hidden="true" title="Editorial Grid / Magazine preview"></iframe></div>
+        <div class="meta"><span class="num">14</span><b>Editorial Grid / Magazine</b><span class="tag">Magazine layout, Asymmetric grid, Editorial typography</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="Retro &amp; Nostalgia">
+      <h2><span>02</span> Retro &amp; Nostalgia <em>6</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/15-retro-futurism/" data-name="retro-futurism vintage sci-fi, 80s aesthetic, neon glow retro &amp; nostalgia">
+        <div class="thumb"><iframe src="styles/15-retro-futurism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Retro-Futurism preview"></iframe></div>
+        <div class="meta"><span class="num">15</span><b>Retro-Futurism</b><span class="tag">Vintage sci-fi, 80s aesthetic, Neon glow</span></div>
+      </a>
+      <a class="card" href="styles/16-skeuomorphism/" data-name="skeuomorphism realistic, texture, depth retro &amp; nostalgia">
+        <div class="thumb"><iframe src="styles/16-skeuomorphism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Skeuomorphism preview"></iframe></div>
+        <div class="meta"><span class="num">16</span><b>Skeuomorphism</b><span class="tag">Realistic, Texture, Depth</span></div>
+      </a>
+      <a class="card" href="styles/17-y2k-aesthetic/" data-name="y2k aesthetic neon pink, chrome, metallic retro &amp; nostalgia">
+        <div class="thumb"><iframe src="styles/17-y2k-aesthetic/" loading="lazy" tabindex="-1" aria-hidden="true" title="Y2K Aesthetic preview"></iframe></div>
+        <div class="meta"><span class="num">17</span><b>Y2K Aesthetic</b><span class="tag">Neon pink, Chrome, Metallic</span></div>
+      </a>
+      <a class="card" href="styles/18-vaporwave/" data-name="vaporwave synthwave, retro-futuristic, 80s-90s retro &amp; nostalgia">
+        <div class="thumb"><iframe src="styles/18-vaporwave/" loading="lazy" tabindex="-1" aria-hidden="true" title="Vaporwave preview"></iframe></div>
+        <div class="meta"><span class="num">18</span><b>Vaporwave</b><span class="tag">Synthwave, Retro-futuristic, 80s-90s</span></div>
+      </a>
+      <a class="card" href="styles/19-pixel-art/" data-name="pixel art retro, 8-bit, 16-bit retro &amp; nostalgia">
+        <div class="thumb"><iframe src="styles/19-pixel-art/" loading="lazy" tabindex="-1" aria-hidden="true" title="Pixel Art preview"></iframe></div>
+        <div class="meta"><span class="num">19</span><b>Pixel Art</b><span class="tag">Retro, 8-bit, 16-bit</span></div>
+      </a>
+      <a class="card" href="styles/20-vintage-analog-retro-film/" data-name="vintage analog / retro film film grain, vhs, cassette tape retro &amp; nostalgia">
+        <div class="thumb"><iframe src="styles/20-vintage-analog-retro-film/" loading="lazy" tabindex="-1" aria-hidden="true" title="Vintage Analog / Retro Film preview"></iframe></div>
+        <div class="meta"><span class="num">20</span><b>Vintage Analog / Retro Film</b><span class="tag">Film grain, VHS, Cassette tape</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="Gaming &amp; Entertainment">
+      <h2><span>03</span> Gaming &amp; Entertainment <em>4</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/21-3d-hyperrealism/" data-name="3d &amp; hyperrealism depth, realistic textures, 3d models gaming &amp; entertainment">
+        <div class="thumb"><iframe src="styles/21-3d-hyperrealism/" loading="lazy" tabindex="-1" aria-hidden="true" title="3D &amp; Hyperrealism preview"></iframe></div>
+        <div class="meta"><span class="num">21</span><b>3D &amp; Hyperrealism</b><span class="tag">Depth, Realistic textures, 3D models</span></div>
+      </a>
+      <a class="card" href="styles/22-cyberpunk-ui/" data-name="cyberpunk ui neon, dark mode, terminal gaming &amp; entertainment">
+        <div class="thumb"><iframe src="styles/22-cyberpunk-ui/" loading="lazy" tabindex="-1" aria-hidden="true" title="Cyberpunk UI preview"></iframe></div>
+        <div class="meta"><span class="num">22</span><b>Cyberpunk UI</b><span class="tag">Neon, Dark mode, Terminal</span></div>
+      </a>
+      <a class="card" href="styles/23-3d-product-preview/" data-name="3d product preview 360 product view, rotatable, zoomable gaming &amp; entertainment">
+        <div class="thumb"><iframe src="styles/23-3d-product-preview/" loading="lazy" tabindex="-1" aria-hidden="true" title="3D Product Preview preview"></iframe></div>
+        <div class="meta"><span class="num">23</span><b>3D Product Preview</b><span class="tag">360 product view, Rotatable, Zoomable</span></div>
+      </a>
+      <a class="card" href="styles/24-chromatic-aberration-rgb-split/" data-name="chromatic aberration / rgb split rgb split, color fringing, glitch gaming &amp; entertainment">
+        <div class="thumb"><iframe src="styles/24-chromatic-aberration-rgb-split/" loading="lazy" tabindex="-1" aria-hidden="true" title="Chromatic Aberration / RGB Split preview"></iframe></div>
+        <div class="meta"><span class="num">24</span><b>Chromatic Aberration / RGB Split</b><span class="tag">RGB split, Color fringing, Glitch</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="Accessibility &amp; Ethical">
+      <h2><span>04</span> Accessibility &amp; Ethical <em>3</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/25-accessible-ethical/" data-name="accessible &amp; ethical high contrast, large text, keyboard navigation accessibility &amp; ethical">
+        <div class="thumb"><iframe src="styles/25-accessible-ethical/" loading="lazy" tabindex="-1" aria-hidden="true" title="Accessible &amp; Ethical preview"></iframe></div>
+        <div class="meta"><span class="num">25</span><b>Accessible &amp; Ethical</b><span class="tag">High contrast, Large text, Keyboard navigation</span></div>
+      </a>
+      <a class="card" href="styles/26-inclusive-design/" data-name="inclusive design accessible, color-blind friendly, high contrast accessibility &amp; ethical">
+        <div class="thumb"><iframe src="styles/26-inclusive-design/" loading="lazy" tabindex="-1" aria-hidden="true" title="Inclusive Design preview"></iframe></div>
+        <div class="meta"><span class="num">26</span><b>Inclusive Design</b><span class="tag">Accessible, Color-blind friendly, High contrast</span></div>
+      </a>
+      <a class="card" href="styles/27-e-ink-paper/" data-name="e-ink / paper paper-like, matte, high contrast accessibility &amp; ethical">
+        <div class="thumb"><iframe src="styles/27-e-ink-paper/" loading="lazy" tabindex="-1" aria-hidden="true" title="E-Ink / Paper preview"></iframe></div>
+        <div class="meta"><span class="num">27</span><b>E-Ink / Paper</b><span class="tag">Paper-like, Matte, High contrast</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="Experimental &amp; Artistic">
+      <h2><span>05</span> Experimental &amp; Artistic <em>8</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/28-brutalism/" data-name="brutalism raw, unpolished, stark experimental &amp; artistic">
+        <div class="thumb"><iframe src="styles/28-brutalism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Brutalism preview"></iframe></div>
+        <div class="meta"><span class="num">28</span><b>Brutalism</b><span class="tag">Raw, Unpolished, Stark</span></div>
+      </a>
+      <a class="card" href="styles/29-liquid-glass/" data-name="liquid glass flowing glass, morphing, smooth transitions experimental &amp; artistic">
+        <div class="thumb"><iframe src="styles/29-liquid-glass/" loading="lazy" tabindex="-1" aria-hidden="true" title="Liquid Glass preview"></iframe></div>
+        <div class="meta"><span class="num">29</span><b>Liquid Glass</b><span class="tag">Flowing glass, Morphing, Smooth transitions</span></div>
+      </a>
+      <a class="card" href="styles/30-neubrutalism/" data-name="neubrutalism bold borders, black outlines, primary colors experimental &amp; artistic">
+        <div class="thumb"><iframe src="styles/30-neubrutalism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Neubrutalism preview"></iframe></div>
+        <div class="meta"><span class="num">30</span><b>Neubrutalism</b><span class="tag">Bold borders, Black outlines, Primary colors</span></div>
+      </a>
+      <a class="card" href="styles/31-memphis-design/" data-name="memphis design 80s, geometric, playful experimental &amp; artistic">
+        <div class="thumb"><iframe src="styles/31-memphis-design/" loading="lazy" tabindex="-1" aria-hidden="true" title="Memphis Design preview"></iframe></div>
+        <div class="meta"><span class="num">31</span><b>Memphis Design</b><span class="tag">80s, Geometric, Playful</span></div>
+      </a>
+      <a class="card" href="styles/32-exaggerated-minimalism/" data-name="exaggerated minimalism bold minimalism, oversized typography, high contrast experimental &amp; artistic">
+        <div class="thumb"><iframe src="styles/32-exaggerated-minimalism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Exaggerated Minimalism preview"></iframe></div>
+        <div class="meta"><span class="num">32</span><b>Exaggerated Minimalism</b><span class="tag">Bold minimalism, Oversized typography, High contrast</span></div>
+      </a>
+      <a class="card" href="styles/33-gen-z-chaos-maximalism/" data-name="gen z chaos / maximalism chaos, clutter, stickers experimental &amp; artistic">
+        <div class="thumb"><iframe src="styles/33-gen-z-chaos-maximalism/" loading="lazy" tabindex="-1" aria-hidden="true" title="Gen Z Chaos / Maximalism preview"></iframe></div>
+        <div class="meta"><span class="num">33</span><b>Gen Z Chaos / Maximalism</b><span class="tag">Chaos, Clutter, Stickers</span></div>
+      </a>
+      <a class="card" href="styles/34-anti-polish-raw-aesthetic/" data-name="anti-polish / raw aesthetic hand-drawn, collage, scanned textures experimental &amp; artistic">
+        <div class="thumb"><iframe src="styles/34-anti-polish-raw-aesthetic/" loading="lazy" tabindex="-1" aria-hidden="true" title="Anti-Polish / Raw Aesthetic preview"></iframe></div>
+        <div class="meta"><span class="num">34</span><b>Anti-Polish / Raw Aesthetic</b><span class="tag">Hand-drawn, Collage, Scanned textures</span></div>
+      </a>
+      <a class="card" href="styles/35-gradient-mesh-aurora-evolved/" data-name="gradient mesh / aurora evolved complex gradients, mesh gradients, multi-color blend experimental &amp; artistic">
+        <div class="thumb"><iframe src="styles/35-gradient-mesh-aurora-evolved/" loading="lazy" tabindex="-1" aria-hidden="true" title="Gradient Mesh / Aurora Evolved preview"></iframe></div>
+        <div class="meta"><span class="num">35</span><b>Gradient Mesh / Aurora Evolved</b><span class="tag">Complex gradients, Mesh gradients, Multi-color blend</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="Nature &amp; Organic">
+      <h2><span>06</span> Nature &amp; Organic <em>3</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/36-organic-biophilic/" data-name="organic biophilic nature, organic shapes, green nature &amp; organic">
+        <div class="thumb"><iframe src="styles/36-organic-biophilic/" loading="lazy" tabindex="-1" aria-hidden="true" title="Organic Biophilic preview"></iframe></div>
+        <div class="meta"><span class="num">36</span><b>Organic Biophilic</b><span class="tag">Nature, Organic shapes, Green</span></div>
+      </a>
+      <a class="card" href="styles/37-biomimetic-organic-2/" data-name="biomimetic / organic 2.0 nature-inspired, cellular, fluid nature &amp; organic">
+        <div class="thumb"><iframe src="styles/37-biomimetic-organic-2/" loading="lazy" tabindex="-1" aria-hidden="true" title="Biomimetic / Organic 2.0 preview"></iframe></div>
+        <div class="meta"><span class="num">37</span><b>Biomimetic / Organic 2.0</b><span class="tag">Nature-inspired, Cellular, Fluid</span></div>
+      </a>
+      <a class="card" href="styles/38-nature-distilled/" data-name="nature distilled muted earthy, skin tones, wood nature &amp; organic">
+        <div class="thumb"><iframe src="styles/38-nature-distilled/" loading="lazy" tabindex="-1" aria-hidden="true" title="Nature Distilled preview"></iframe></div>
+        <div class="meta"><span class="num">38</span><b>Nature Distilled</b><span class="tag">Muted earthy, Skin tones, Wood</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="Motion &amp; Interactive">
+      <h2><span>07</span> Motion &amp; Interactive <em>6</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/39-motion-driven/" data-name="motion-driven animation-heavy, microinteractions, smooth transitions motion &amp; interactive">
+        <div class="thumb"><iframe src="styles/39-motion-driven/" loading="lazy" tabindex="-1" aria-hidden="true" title="Motion-Driven preview"></iframe></div>
+        <div class="meta"><span class="num">39</span><b>Motion-Driven</b><span class="tag">Animation-heavy, Microinteractions, Smooth transitions</span></div>
+      </a>
+      <a class="card" href="styles/40-micro-interactions/" data-name="micro-interactions small animations, gesture-based, tactile feedback motion &amp; interactive">
+        <div class="thumb"><iframe src="styles/40-micro-interactions/" loading="lazy" tabindex="-1" aria-hidden="true" title="Micro-interactions preview"></iframe></div>
+        <div class="meta"><span class="num">40</span><b>Micro-interactions</b><span class="tag">Small animations, Gesture-based, Tactile feedback</span></div>
+      </a>
+      <a class="card" href="styles/41-kinetic-typography/" data-name="kinetic typography motion text, animated type, moving letters motion &amp; interactive">
+        <div class="thumb"><iframe src="styles/41-kinetic-typography/" loading="lazy" tabindex="-1" aria-hidden="true" title="Kinetic Typography preview"></iframe></div>
+        <div class="meta"><span class="num">41</span><b>Kinetic Typography</b><span class="tag">Motion text, Animated type, Moving letters</span></div>
+      </a>
+      <a class="card" href="styles/42-parallax-storytelling/" data-name="parallax storytelling scroll-driven, narrative, layered scrolling motion &amp; interactive">
+        <div class="thumb"><iframe src="styles/42-parallax-storytelling/" loading="lazy" tabindex="-1" aria-hidden="true" title="Parallax Storytelling preview"></iframe></div>
+        <div class="meta"><span class="num">42</span><b>Parallax Storytelling</b><span class="tag">Scroll-driven, Narrative, Layered scrolling</span></div>
+      </a>
+      <a class="card" href="styles/43-tactile-digital-deformable-ui/" data-name="tactile digital / deformable ui jelly buttons, clay, squishy motion &amp; interactive">
+        <div class="thumb"><iframe src="styles/43-tactile-digital-deformable-ui/" loading="lazy" tabindex="-1" aria-hidden="true" title="Tactile Digital / Deformable UI preview"></iframe></div>
+        <div class="meta"><span class="num">43</span><b>Tactile Digital / Deformable UI</b><span class="tag">Jelly buttons, Clay, Squishy</span></div>
+      </a>
+      <a class="card" href="styles/44-interactive-cursor-design/" data-name="interactive cursor design custom cursor, cursor as tool, hover effects motion &amp; interactive">
+        <div class="thumb"><iframe src="styles/44-interactive-cursor-design/" loading="lazy" tabindex="-1" aria-hidden="true" title="Interactive Cursor Design preview"></iframe></div>
+        <div class="meta"><span class="num">44</span><b>Interactive Cursor Design</b><span class="tag">Custom cursor, Cursor as tool, Hover effects</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="Futuristic &amp; Tech">
+      <h2><span>08</span> Futuristic &amp; Tech <em>5</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/45-zero-interface/" data-name="zero interface minimal visible ui, voice-first, gesture-based futuristic &amp; tech">
+        <div class="thumb"><iframe src="styles/45-zero-interface/" loading="lazy" tabindex="-1" aria-hidden="true" title="Zero Interface preview"></iframe></div>
+        <div class="meta"><span class="num">45</span><b>Zero Interface</b><span class="tag">Minimal visible UI, Voice-first, Gesture-based</span></div>
+      </a>
+      <a class="card" href="styles/46-ai-native-ui/" data-name="ai-native ui chatbot, conversational, voice futuristic &amp; tech">
+        <div class="thumb"><iframe src="styles/46-ai-native-ui/" loading="lazy" tabindex="-1" aria-hidden="true" title="AI-Native UI preview"></iframe></div>
+        <div class="meta"><span class="num">46</span><b>AI-Native UI</b><span class="tag">Chatbot, Conversational, Voice</span></div>
+      </a>
+      <a class="card" href="styles/47-hud-scifi-fui/" data-name="hud / sci-fi fui futuristic, technical, wireframe futuristic &amp; tech">
+        <div class="thumb"><iframe src="styles/47-hud-scifi-fui/" loading="lazy" tabindex="-1" aria-hidden="true" title="HUD / Sci-Fi FUI preview"></iframe></div>
+        <div class="meta"><span class="num">47</span><b>HUD / Sci-Fi FUI</b><span class="tag">Futuristic, Technical, Wireframe</span></div>
+      </a>
+      <a class="card" href="styles/48-spatial-ui-visionos/" data-name="spatial ui (visionos) glass, depth, immersion futuristic &amp; tech">
+        <div class="thumb"><iframe src="styles/48-spatial-ui-visionos/" loading="lazy" tabindex="-1" aria-hidden="true" title="Spatial UI (VisionOS) preview"></iframe></div>
+        <div class="meta"><span class="num">48</span><b>Spatial UI (VisionOS)</b><span class="tag">Glass, Depth, Immersion</span></div>
+      </a>
+      <a class="card" href="styles/49-voice-first-multimodal/" data-name="voice-first multimodal voice ui, multimodal, audio feedback futuristic &amp; tech">
+        <div class="thumb"><iframe src="styles/49-voice-first-multimodal/" loading="lazy" tabindex="-1" aria-hidden="true" title="Voice-First Multimodal preview"></iframe></div>
+        <div class="meta"><span class="num">49</span><b>Voice-First Multimodal</b><span class="tag">Voice UI, Multimodal, Audio feedback</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="Landing Page Styles">
+      <h2><span>09</span> Landing Page Styles <em>8</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/50-hero-centric-design/" data-name="hero-centric design hero section, bold imagery, full-screen landing page styles">
+        <div class="thumb"><iframe src="styles/50-hero-centric-design/" loading="lazy" tabindex="-1" aria-hidden="true" title="Hero-Centric Design preview"></iframe></div>
+        <div class="meta"><span class="num">50</span><b>Hero-Centric Design</b><span class="tag">Hero section, Bold imagery, Full-screen</span></div>
+      </a>
+      <a class="card" href="styles/51-conversion-optimized/" data-name="conversion-optimized cta focused, lead capture, urgency landing page styles">
+        <div class="thumb"><iframe src="styles/51-conversion-optimized/" loading="lazy" tabindex="-1" aria-hidden="true" title="Conversion-Optimized preview"></iframe></div>
+        <div class="meta"><span class="num">51</span><b>Conversion-Optimized</b><span class="tag">CTA focused, Lead capture, Urgency</span></div>
+      </a>
+      <a class="card" href="styles/52-feature-rich-showcase/" data-name="feature-rich showcase feature grid, comparison tables, interactive demos landing page styles">
+        <div class="thumb"><iframe src="styles/52-feature-rich-showcase/" loading="lazy" tabindex="-1" aria-hidden="true" title="Feature-Rich Showcase preview"></iframe></div>
+        <div class="meta"><span class="num">52</span><b>Feature-Rich Showcase</b><span class="tag">Feature grid, Comparison tables, Interactive demos</span></div>
+      </a>
+      <a class="card" href="styles/53-minimal-direct/" data-name="minimal &amp; direct single focus, clean, fast loading landing page styles">
+        <div class="thumb"><iframe src="styles/53-minimal-direct/" loading="lazy" tabindex="-1" aria-hidden="true" title="Minimal &amp; Direct preview"></iframe></div>
+        <div class="meta"><span class="num">53</span><b>Minimal &amp; Direct</b><span class="tag">Single focus, Clean, Fast loading</span></div>
+      </a>
+      <a class="card" href="styles/54-social-proof-focused/" data-name="social proof-focused testimonials, reviews, case studies landing page styles">
+        <div class="thumb"><iframe src="styles/54-social-proof-focused/" loading="lazy" tabindex="-1" aria-hidden="true" title="Social Proof-Focused preview"></iframe></div>
+        <div class="meta"><span class="num">54</span><b>Social Proof-Focused</b><span class="tag">Testimonials, Reviews, Case studies</span></div>
+      </a>
+      <a class="card" href="styles/55-interactive-product-demo/" data-name="interactive product demo live demo, interactive preview, try before buy landing page styles">
+        <div class="thumb"><iframe src="styles/55-interactive-product-demo/" loading="lazy" tabindex="-1" aria-hidden="true" title="Interactive Product Demo preview"></iframe></div>
+        <div class="meta"><span class="num">55</span><b>Interactive Product Demo</b><span class="tag">Live demo, Interactive preview, Try before buy</span></div>
+      </a>
+      <a class="card" href="styles/56-trust-authority/" data-name="trust &amp; authority professional, credentials, certifications landing page styles">
+        <div class="thumb"><iframe src="styles/56-trust-authority/" loading="lazy" tabindex="-1" aria-hidden="true" title="Trust &amp; Authority preview"></iframe></div>
+        <div class="meta"><span class="num">56</span><b>Trust &amp; Authority</b><span class="tag">Professional, Credentials, Certifications</span></div>
+      </a>
+      <a class="card" href="styles/57-storytelling-driven/" data-name="storytelling-driven narrative flow, scroll story, emotional journey landing page styles">
+        <div class="thumb"><iframe src="styles/57-storytelling-driven/" loading="lazy" tabindex="-1" aria-hidden="true" title="Storytelling-Driven preview"></iframe></div>
+        <div class="meta"><span class="num">57</span><b>Storytelling-Driven</b><span class="tag">Narrative flow, Scroll story, Emotional journey</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="cat" data-cat="BI &amp; Analytics">
+      <h2><span>10</span> BI &amp; Analytics <em>10</em></h2>
+      <div class="grid">
+      <a class="card" href="styles/58-data-dense-dashboard/" data-name="data-dense dashboard information density, multi-panel, compact tables bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/58-data-dense-dashboard/" loading="lazy" tabindex="-1" aria-hidden="true" title="Data-Dense Dashboard preview"></iframe></div>
+        <div class="meta"><span class="num">58</span><b>Data-Dense Dashboard</b><span class="tag">Information density, Multi-panel, Compact tables</span></div>
+      </a>
+      <a class="card" href="styles/59-heatmap-dashboard/" data-name="heatmap dashboard color intensity, geographic data, behavior patterns bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/59-heatmap-dashboard/" loading="lazy" tabindex="-1" aria-hidden="true" title="Heatmap Dashboard preview"></iframe></div>
+        <div class="meta"><span class="num">59</span><b>Heatmap Dashboard</b><span class="tag">Color intensity, Geographic data, Behavior patterns</span></div>
+      </a>
+      <a class="card" href="styles/60-executive-dashboard/" data-name="executive dashboard kpi cards, high-level metrics, clean layout bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/60-executive-dashboard/" loading="lazy" tabindex="-1" aria-hidden="true" title="Executive Dashboard preview"></iframe></div>
+        <div class="meta"><span class="num">60</span><b>Executive Dashboard</b><span class="tag">KPI cards, High-level metrics, Clean layout</span></div>
+      </a>
+      <a class="card" href="styles/61-realtime-monitoring/" data-name="real-time monitoring live data, streaming, alerts bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/61-realtime-monitoring/" loading="lazy" tabindex="-1" aria-hidden="true" title="Real-Time Monitoring preview"></iframe></div>
+        <div class="meta"><span class="num">61</span><b>Real-Time Monitoring</b><span class="tag">Live data, Streaming, Alerts</span></div>
+      </a>
+      <a class="card" href="styles/62-drill-down-analytics/" data-name="drill-down analytics hierarchical, expandable, detail on demand bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/62-drill-down-analytics/" loading="lazy" tabindex="-1" aria-hidden="true" title="Drill-Down Analytics preview"></iframe></div>
+        <div class="meta"><span class="num">62</span><b>Drill-Down Analytics</b><span class="tag">Hierarchical, Expandable, Detail on demand</span></div>
+      </a>
+      <a class="card" href="styles/63-comparative-analysis-dashboard/" data-name="comparative analysis dashboard side-by-side, benchmarking, a/b comparison bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/63-comparative-analysis-dashboard/" loading="lazy" tabindex="-1" aria-hidden="true" title="Comparative Analysis Dashboard preview"></iframe></div>
+        <div class="meta"><span class="num">63</span><b>Comparative Analysis Dashboard</b><span class="tag">Side-by-side, Benchmarking, A/B comparison</span></div>
+      </a>
+      <a class="card" href="styles/64-predictive-analytics/" data-name="predictive analytics forecasting, ml insights, confidence intervals bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/64-predictive-analytics/" loading="lazy" tabindex="-1" aria-hidden="true" title="Predictive Analytics preview"></iframe></div>
+        <div class="meta"><span class="num">64</span><b>Predictive Analytics</b><span class="tag">Forecasting, ML insights, Confidence intervals</span></div>
+      </a>
+      <a class="card" href="styles/65-user-behavior-analytics/" data-name="user behavior analytics funnels, user flows, session replay bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/65-user-behavior-analytics/" loading="lazy" tabindex="-1" aria-hidden="true" title="User Behavior Analytics preview"></iframe></div>
+        <div class="meta"><span class="num">65</span><b>User Behavior Analytics</b><span class="tag">Funnels, User flows, Session replay</span></div>
+      </a>
+      <a class="card" href="styles/66-financial-dashboard/" data-name="financial dashboard p&amp;l, balance sheet, cash flow bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/66-financial-dashboard/" loading="lazy" tabindex="-1" aria-hidden="true" title="Financial Dashboard preview"></iframe></div>
+        <div class="meta"><span class="num">66</span><b>Financial Dashboard</b><span class="tag">P&amp;L, Balance sheet, Cash flow</span></div>
+      </a>
+      <a class="card" href="styles/67-sales-intelligence-dashboard/" data-name="sales intelligence dashboard pipeline, quota tracking, lead scoring bi &amp; analytics">
+        <div class="thumb"><iframe src="styles/67-sales-intelligence-dashboard/" loading="lazy" tabindex="-1" aria-hidden="true" title="Sales Intelligence Dashboard preview"></iframe></div>
+        <div class="meta"><span class="num">67</span><b>Sales Intelligence Dashboard</b><span class="tag">Pipeline, Quota tracking, Lead scoring</span></div>
+      </a>
+      </div>
+    </section>
+  <p class="empty" id="empty">No styles match.</p>
 </main>
 <script>
-  // Scale previews to the card width
-  function fit(){ document.querySelectorAll('.thumb').forEach(t=>t.style.setProperty('--s', t.clientWidth/1280)); }
+  const fit = () => document.querySelectorAll('.thumb').forEach(t => t.style.setProperty('--s', t.clientWidth / 1280));
   addEventListener('resize', fit); fit();
+  const q = document.getElementById('q'); let cat = '';
+  function apply() {
+    const term = q.value.trim().toLowerCase(); let shown = 0;
+    document.querySelectorAll('.cat').forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll('.card').forEach(c => { const ok = (!cat || sec.dataset.cat === cat) && (!term || c.dataset.name.includes(term)); c.hidden = !ok; if (ok) n++; });
+      sec.hidden = n === 0; shown += n;
+    });
+    document.getElementById('empty').style.display = shown ? 'none' : 'block'; fit();
+  }
+  q.addEventListener('input', apply);
+  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    cat = b.dataset.cat; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); apply();
+  }));
 </script>
 </body>
 </html>

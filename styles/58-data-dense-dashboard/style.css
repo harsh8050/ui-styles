@@ -1,0 +1,81 @@
+/* 58 - Data-Dense Dashboard */
+:root {
+  --color-red-600: oklch(57.7% .245 27.325);
+  --color-yellow-600: oklch(68.1% .162 75.834);
+  --color-green-100: oklch(96.2% .044 156.743);
+  --color-green-600: oklch(62.7% .194 149.214);
+  --color-green-700: oklch(52.7% .154 150.069);
+  --color-blue-500: oklch(62.3% .214 259.815);
+  --color-gray-50: oklch(98.5% .002 247.839);
+  --color-gray-100: oklch(96.7% .003 264.542);
+  --color-gray-200: oklch(92.8% .006 264.531);
+  --color-gray-400: oklch(70.7% .022 261.325);
+  --color-gray-500: oklch(55.1% .027 264.364);
+  --color-gray-600: oklch(44.6% .03 256.802);
+  --color-gray-800: oklch(27.8% .033 256.848);
+  --color-white: #fff;
+  --text-xs: .75rem;
+  --text-xs--line-height: calc(1/.75);
+  --text-sm: .875rem;
+  --text-sm--line-height: calc(1.25/.875);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75/1.125);
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+}
+
+.mt-2{margin-top: calc(var(--spacing)*2);}
+.flex{display: flex;}
+.grid{display: grid;}
+.h-4{height: calc(var(--spacing)*4);}
+.h-full{height: 100%;}
+.min-h-screen{min-height: 100vh;}
+.w-24{width: calc(var(--spacing)*24);}
+.w-full{width: 100%;}
+.grid-cols-1{grid-template-columns: repeat(1, minmax(0px, 1fr));}
+.grid-cols-4{grid-template-columns: repeat(4, minmax(0px, 1fr));}
+.items-center{align-items: center;}
+.justify-between{justify-content: space-between;}
+.gap-2{gap: calc(var(--spacing)*2);}
+.gap-4{gap: calc(var(--spacing)*4);}
+:where(.space-y-3 > :not(:last-child)){--tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing)*3)*var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing)*3)*calc(1 - var(--tw-space-y-reverse)));}
+:where(.divide-y > :not(:last-child)){--tw-divide-y-reverse: 0; border-bottom-style: var(--tw-border-style); border-top-style: var(--tw-border-style); border-top-width: calc(1px*var(--tw-divide-y-reverse)); border-bottom-width: calc(1px*calc(1 - var(--tw-divide-y-reverse)));}
+:where(.divide-gray-100 > :not(:last-child)){border-color: var(--color-gray-100);}
+.truncate{text-overflow: ellipsis; white-space: nowrap; overflow: hidden;}
+.overflow-hidden{overflow: hidden;}
+.rounded{border-radius: 0.25rem;}
+.border{border-style: var(--tw-border-style); border-width: 1px;}
+.border-b{border-bottom-style: var(--tw-border-style); border-bottom-width: 1px;}
+.border-gray-200{border-color: var(--color-gray-200);}
+.bg-blue-500{background-color: var(--color-blue-500);}
+.bg-gray-50{background-color: var(--color-gray-50);}
+.bg-gray-100{background-color: var(--color-gray-100);}
+.bg-green-100{background-color: var(--color-green-100);}
+.bg-white{background-color: var(--color-white);}
+.p-2{padding: calc(var(--spacing)*2);}
+.p-3{padding: calc(var(--spacing)*3);}
+.px-2{padding-inline: calc(var(--spacing)*2);}
+.px-3{padding-inline: calc(var(--spacing)*3);}
+.px-4{padding-inline: calc(var(--spacing)*4);}
+.py-1{padding-block: calc(var(--spacing)*1);}
+.py-2{padding-block: calc(var(--spacing)*2);}
+.text-left{text-align: left;}
+.text-right{text-align: right;}
+.font-mono{font-family: var(--font-mono);}
+.text-lg{font-size: var(--text-lg); line-height: var(--tw-leading,var(--text-lg--line-height));}
+.text-sm{font-size: var(--text-sm); line-height: var(--tw-leading,var(--text-sm--line-height));}
+.text-xs{font-size: var(--text-xs); line-height: var(--tw-leading,var(--text-xs--line-height));}
+.font-bold{--tw-font-weight: var(--font-weight-bold); font-weight: var(--font-weight-bold);}
+.font-medium{--tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium);}
+.text-gray-400{color: var(--color-gray-400);}
+.text-gray-500{color: var(--color-gray-500);}
+.text-gray-600{color: var(--color-gray-600);}
+.text-gray-800{color: var(--color-gray-800);}
+.text-green-600{color: var(--color-green-600);}
+.text-green-700{color: var(--color-green-700);}
+.text-red-600{color: var(--color-red-600);}
+.text-yellow-600{color: var(--color-yellow-600);}
+@media (hover: hover){.hover\:bg-gray-50:hover{background-color: var(--color-gray-50);}}
+@media (min-width: 48rem){.md\:col-span-2{grid-column: span 2 / span 2;}}
+@media (min-width: 48rem){.md\:grid-cols-3{grid-template-columns: repeat(3, minmax(0px, 1fr));}}
+@media (min-width: 48rem){.md\:grid-cols-8{grid-template-columns: repeat(8, minmax(0px, 1fr));}}

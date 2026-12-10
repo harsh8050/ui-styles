@@ -1,0 +1,91 @@
+/* 09 - Soft UI Evolution */
+:root {
+  --color-orange-600: oklch(64.6% .222 41.116);
+  --color-cyan-600: oklch(60.9% .126 221.723);
+  --color-blue-600: oklch(54.6% .245 262.881);
+  --color-purple-600: oklch(55.8% .288 302.321);
+  --color-gray-500: oklch(55.1% .027 264.364);
+  --color-gray-600: oklch(44.6% .03 256.802);
+  --color-gray-700: oklch(37.3% .034 259.733);
+  --color-gray-800: oklch(27.8% .033 256.848);
+  --container-4xl: 56rem;
+  --text-sm: .875rem;
+  --text-sm--line-height: calc(1.25/.875);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75/1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75/1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2/1.5);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.2;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --radius-xl: .75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+}
+
+.absolute{position: absolute;}
+.relative{position: relative;}
+.inset-0{inset: calc(var(--spacing)*0);}
+.mx-auto{margin-inline: auto;}
+.mt-1{margin-top: calc(var(--spacing)*1);}
+.mb-2{margin-bottom: calc(var(--spacing)*2);}
+.mb-4{margin-bottom: calc(var(--spacing)*4);}
+.mb-8{margin-bottom: calc(var(--spacing)*8);}
+.block{display: block;}
+.flex{display: flex;}
+.grid{display: grid;}
+.h-10{height: calc(var(--spacing)*10);}
+.h-12{height: calc(var(--spacing)*12);}
+.h-40{height: calc(var(--spacing)*40);}
+.h-full{height: 100%;}
+.min-h-screen{min-height: 100vh;}
+.w-10{width: calc(var(--spacing)*10);}
+.w-12{width: calc(var(--spacing)*12);}
+.w-40{width: calc(var(--spacing)*40);}
+.w-full{width: 100%;}
+.max-w-4xl{max-width: var(--container-4xl);}
+.flex-shrink-0{flex-shrink: 0;}
+.-rotate-90{rotate: -90deg;}
+.transform{transform: var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,);}
+.grid-cols-2{grid-template-columns: repeat(2, minmax(0px, 1fr));}
+.flex-col{flex-direction: column;}
+.items-center{align-items: center;}
+.justify-between{justify-content: space-between;}
+.justify-center{justify-content: center;}
+.gap-3{gap: calc(var(--spacing)*3);}
+.gap-4{gap: calc(var(--spacing)*4);}
+.gap-6{gap: calc(var(--spacing)*6);}
+.gap-8{gap: calc(var(--spacing)*8);}
+:where(.space-y-3 > :not(:last-child)){--tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing)*3)*var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing)*3)*calc(1 - var(--tw-space-y-reverse)));}
+.rounded-2xl{border-radius: var(--radius-2xl);}
+.rounded-3xl{border-radius: var(--radius-3xl);}
+.rounded-xl{border-radius: var(--radius-xl);}
+.p-4{padding: calc(var(--spacing)*4);}
+.p-6{padding: calc(var(--spacing)*6);}
+.p-8{padding: calc(var(--spacing)*8);}
+.px-6{padding-inline: calc(var(--spacing)*6);}
+.py-3{padding-block: calc(var(--spacing)*3);}
+.py-6{padding-block: calc(var(--spacing)*6);}
+.py-8{padding-block: calc(var(--spacing)*8);}
+.text-center{text-align: center;}
+.text-2xl{font-size: var(--text-2xl); line-height: var(--tw-leading,var(--text-2xl--line-height));}
+.text-3xl{font-size: var(--text-3xl); line-height: var(--tw-leading,var(--text-3xl--line-height));}
+.text-lg{font-size: var(--text-lg); line-height: var(--tw-leading,var(--text-lg--line-height));}
+.text-sm{font-size: var(--text-sm); line-height: var(--tw-leading,var(--text-sm--line-height));}
+.text-xl{font-size: var(--text-xl); line-height: var(--tw-leading,var(--text-xl--line-height));}
+.font-bold{--tw-font-weight: var(--font-weight-bold); font-weight: var(--font-weight-bold);}
+.font-medium{--tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium);}
+.font-semibold{--tw-font-weight: var(--font-weight-semibold); font-weight: var(--font-weight-semibold);}
+.text-blue-600{color: var(--color-blue-600);}
+.text-cyan-600{color: var(--color-cyan-600);}
+.text-gray-500{color: var(--color-gray-500);}
+.text-gray-600{color: var(--color-gray-600);}
+.text-gray-700{color: var(--color-gray-700);}
+.text-gray-800{color: var(--color-gray-800);}
+.text-orange-600{color: var(--color-orange-600);}
+.text-purple-600{color: var(--color-purple-600);}
+@media (min-width: 48rem){.md\:grid-cols-4{grid-template-columns: repeat(4, minmax(0px, 1fr));}}

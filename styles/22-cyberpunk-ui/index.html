@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyberpunk UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="min-h-screen demo-root" style="background: rgb(13, 13, 13);">
+<style>
+      @keyframes glitch { 0%, 100% { text-shadow: -2px 0 #FF00FF, 2px 0 #00FFFF; } 50% { text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF; } }
+      @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+      .glitch:hover { animation: glitch 0.3s infinite; }
+    </style>
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 0, 0.1) 2px, rgba(0, 255, 0, 0.1) 4px);"></div>
+<header class="max-w-6xl mx-auto px-4 sm:px-8 py-6 relative z-10"><nav class="relative flex justify-between items-center "><div class="text-2xl sm:text-3xl font-mono font-bold glitch" style="color: rgb(0, 255, 0); text-shadow: rgb(0, 255, 0) 0px 0px 20px;">NEXUS.CORP</div><div class="hidden sm:flex items-center gap-4 font-mono text-sm text-green-400"><a href="#" class="hover:opacity-80 transition-opacity">TRADE</a><a href="#" class="hover:opacity-80 transition-opacity">WALLET</a><a href="#" class="hover:opacity-80 transition-opacity">MARKETS</a><a href="#" class="hover:opacity-80 transition-opacity">DOCS</a></div><button class="sm:hidden p-2" aria-label="Toggle menu" style="color: rgb(0, 255, 0);"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav></header>
+<section class="max-w-6xl mx-auto px-8 py-12 relative z-10"><p class="font-mono text-green-500 text-sm mb-4">// SYSTEM STATUS: ONLINE</p><h2 class="text-3xl sm:text-5xl md:text-7xl font-bold mb-6" style="color: rgb(0, 255, 0); text-shadow: rgba(0, 255, 0, 0.5) 0px 0px 40px;">DECENTRALIZED<br>TRADING <span style="color: rgb(255, 0, 255);">PROTOCOL</span></h2><p class="font-mono text-gray-400 max-w-xl mb-8">&gt; Execute trades at light speed on the blockchain. Zero trust. Full transparency. Maximum gains.</p><div class="flex gap-4"><button class="px-8 py-4 font-mono font-bold text-black" style="background: rgb(0, 255, 0); box-shadow: rgba(0, 255, 0, 0.5) 0px 0px 20px;">[CONNECT_WALLET]</button><button class="px-8 py-4 font-mono border border-green-500 text-green-500 hover:bg-green-500/10">[VIEW_DOCS]</button></div></section>
+<section class="max-w-6xl mx-auto px-8 py-8 relative z-10"><div class="grid md:grid-cols-3 gap-6"><div class="p-6 border border-green-500/30" style="background: rgba(0, 255, 0, 0.05);"><p class="font-mono text-gray-500 text-sm">TVL</p><p class="text-3xl font-mono font-bold mt-2" style="color: rgb(0, 255, 0);">$2.4B</p><p class="font-mono text-sm mt-1" style="color: rgb(0, 255, 255);">+12.4%</p></div><div class="p-6 border border-green-500/30" style="background: rgba(0, 255, 0, 0.05);"><p class="font-mono text-gray-500 text-sm">VOLUME_24H</p><p class="text-3xl font-mono font-bold mt-2" style="color: rgb(0, 255, 0);">$847M</p><p class="font-mono text-sm mt-1" style="color: rgb(0, 255, 255);">+5.7%</p></div><div class="p-6 border border-green-500/30" style="background: rgba(0, 255, 0, 0.05);"><p class="font-mono text-gray-500 text-sm">USERS</p><p class="text-3xl font-mono font-bold mt-2" style="color: rgb(0, 255, 0);">1.2M</p><p class="font-mono text-sm mt-1" style="color: rgb(0, 255, 255);">+3.2%</p></div></div></section>
+<section class="max-w-6xl mx-auto px-8 py-8 relative z-10"><div class="p-8 border border-green-500/30" style="background: rgba(0, 255, 0, 0.02);"><div class="flex items-center gap-4 mb-6"><span class="w-3 h-3 rounded-full animate-pulse" style="background: rgb(0, 255, 0); box-shadow: rgb(0, 255, 0) 0px 0px 10px;"></span><span class="font-mono text-green-500">LIVE_MARKET_FEED</span></div><div class="flex justify-between items-center py-4 border-t border-green-500/20 font-mono"><span class="text-gray-300">ETH/USDC</span><span class="text-green-400">$3,847.23</span><span style="color: rgb(0, 255, 255);">+2.4%</span></div><div class="flex justify-between items-center py-4 border-t border-green-500/20 font-mono"><span class="text-gray-300">BTC/USDC</span><span class="text-green-400">$67,234.56</span><span style="color: rgb(0, 255, 255);">+1.8%</span></div><div class="flex justify-between items-center py-4 border-t border-green-500/20 font-mono"><span class="text-gray-300">SOL/USDC</span><span class="text-green-400">$142.87</span><span style="color: rgb(0, 255, 255);">+5.2%</span></div></div></section>
+</div>
+</body>
+</html>

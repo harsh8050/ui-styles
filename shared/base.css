@@ -29,6 +29,11 @@ textarea{resize: vertical;}
 button,input:where([type=button],[type=reset],[type=submit]),::file-selector-button{appearance: button;}
 [hidden]:where(:not([hidden=until-found])){display: none !important;}
 
+/* Outer wrapper of every style page. The reference demos sit under a 64px nav bar, so
+   full-height layouts and background decorations are laid out in a box that starts 64px
+   above the visible area. Shifting the box up the same amount keeps them pixel-identical. */
+.demo-root{margin-top: -4rem; padding-top: 4rem;}
+
 /* Page-level settings used on every demo */
 html{scroll-behavior: smooth;}
 body{font-family: var(--font-display); color: #0b0b0c; background: #f7f6f2;}

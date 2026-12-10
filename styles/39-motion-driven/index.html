@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion-Driven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="min-h-screen demo-root overflow-x-hidden bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800">
+<style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-50px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .animate-float { animation: float 3s ease-in-out infinite; }
+      .animate-slideIn { animation: slideIn 0.8s ease-out forwards; }
+    </style>
+<header class="max-w-6xl mx-auto px-8 py-8"><nav class="relative flex justify-between items-center "><span class="text-2xl font-bold text-white">Kinetic</span><div class="hidden sm:flex items-center gap-4 text-white/70 hover:text-white"><a href="#" class="hover:opacity-80 transition-opacity">Work</a><a href="#" class="hover:opacity-80 transition-opacity">About</a><a href="#" class="hover:opacity-80 transition-opacity">Services</a><a href="#" class="hover:opacity-80 transition-opacity">Contact</a></div><button class="sm:hidden p-2" aria-label="Toggle menu" style="color: white;"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav></header>
+<section class="max-w-6xl mx-auto px-8 py-16 text-center"><div class="text-6xl md:text-8xl font-bold text-white mb-8 animate-slideIn leading-tight">Motion is<br><span class="animate-float inline-block pb-2" style="animation-delay: 0.2s;">our</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-yellow-500 animate-float inline-block pb-2" style="animation-delay: 0.4s;">language</span></div><p class="text-xl text-white/70 max-w-2xl mx-auto mb-12 animate-slideIn" style="animation-delay: 0.3s;">We craft digital experiences that move people. Literally.</p></section>
+<section class="max-w-6xl mx-auto px-8 py-8"><div class="flex justify-center gap-8"><div class="w-24 h-24 bg-pink-500 rounded-2xl flex items-center justify-center text-4xl text-white animate-float" style="animation-delay: 0s; box-shadow: rgba(0, 0, 0, 0.3) 0px 20px 40px;">●</div><div class="w-24 h-24 bg-yellow-500 rounded-2xl flex items-center justify-center text-4xl text-white animate-float" style="animation-delay: 0.3s; box-shadow: rgba(0, 0, 0, 0.3) 0px 20px 40px;">■</div><div class="w-24 h-24 bg-cyan-500 rounded-2xl flex items-center justify-center text-4xl text-white animate-float" style="animation-delay: 0.6s; box-shadow: rgba(0, 0, 0, 0.3) 0px 20px 40px;">▲</div></div></section>
+<section class="max-w-6xl mx-auto px-8 py-16"><h2 class="text-3xl font-bold text-white mb-8">Featured Work</h2><div class="grid md:grid-cols-2 gap-8"><div class="group relative overflow-hidden rounded-2xl aspect-video bg-gradient-to-br from-red-600 to-orange-500 cursor-pointer transition-all duration-500 hover:scale-105" style="box-shadow: rgba(0, 0, 0, 0.3) 0px 20px 50px;"><div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span class="text-white text-xl font-medium">View Project →</span></div><div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent"><p class="text-white/60 text-sm">Animation</p><h3 class="text-xl font-bold text-white">Nike Motion Campaign</h3></div></div><div class="group relative overflow-hidden rounded-2xl aspect-video bg-gradient-to-br from-green-500 to-cyan-500 cursor-pointer transition-all duration-500 hover:scale-105" style="box-shadow: rgba(0, 0, 0, 0.3) 0px 20px 50px;"><div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span class="text-white text-xl font-medium">View Project →</span></div><div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent"><p class="text-white/60 text-sm">Interactive</p><h3 class="text-xl font-bold text-white">Spotify Wrapped 2025</h3></div></div><div class="group relative overflow-hidden rounded-2xl aspect-video bg-gradient-to-br from-gray-700 to-gray-900 cursor-pointer transition-all duration-500 hover:scale-105" style="box-shadow: rgba(0, 0, 0, 0.3) 0px 20px 50px;"><div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span class="text-white text-xl font-medium">View Project →</span></div><div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent"><p class="text-white/60 text-sm">3D Motion</p><h3 class="text-xl font-bold text-white">Apple Product Launch</h3></div></div><div class="group relative overflow-hidden rounded-2xl aspect-video bg-gradient-to-br from-blue-500 to-purple-600 cursor-pointer transition-all duration-500 hover:scale-105" style="box-shadow: rgba(0, 0, 0, 0.3) 0px 20px 50px;"><div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span class="text-white text-xl font-medium">View Project →</span></div><div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent"><p class="text-white/60 text-sm">Illustration</p><h3 class="text-xl font-bold text-white">Google Doodle</h3></div></div></div></section>
+<section class="max-w-6xl mx-auto px-8 py-16"><div class="grid grid-cols-3 gap-8 text-center"><div class="animate-float" style="animation-delay: 0s;"><p class="text-6xl font-bold text-white mb-2">150+</p><p class="text-white/60">Projects</p></div><div class="animate-float" style="animation-delay: 0.2s;"><p class="text-6xl font-bold text-white mb-2">50+</p><p class="text-white/60">Awards</p></div><div class="animate-float" style="animation-delay: 0.4s;"><p class="text-6xl font-bold text-white mb-2">8</p><p class="text-white/60">Years</p></div></div></section>
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* 59 - Heatmap Dashboard */
+:root {
+  --color-red-500: oklch(63.7% .237 25.331);
+  --color-orange-500: oklch(70.5% .213 47.604);
+  --color-yellow-500: oklch(79.5% .184 86.047);
+  --color-yellow-600: oklch(68.1% .162 75.834);
+  --color-green-500: oklch(72.3% .219 149.579);
+  --color-green-700: oklch(52.7% .154 150.069);
+  --color-green-900: oklch(39.3% .095 152.535);
+  --color-slate-300: oklch(86.9% .022 252.894);
+  --color-slate-400: oklch(70.4% .04 256.788);
+  --color-slate-500: oklch(55.4% .046 257.417);
+  --color-slate-700: oklch(37.2% .044 257.287);
+  --color-slate-800: oklch(27.9% .041 260.031);
+  --color-slate-900: oklch(20.8% .042 265.755);
+  --color-white: #fff;
+  --text-xs: .75rem;
+  --text-xs--line-height: calc(1/.75);
+  --text-sm: .875rem;
+  --text-sm--line-height: calc(1.25/.875);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75/1.25);
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --radius-sm: .25rem;
+  --radius-lg: .5rem;
+  --radius-xl: .75rem;
+  --aspect-video: 16/9;
+}
+
+.mt-2{margin-top: calc(var(--spacing)*2);}
+.mb-1{margin-bottom: calc(var(--spacing)*1);}
+.mb-4{margin-bottom: calc(var(--spacing)*4);}
+.mb-6{margin-bottom: calc(var(--spacing)*6);}
+.flex{display: flex;}
+.grid{display: grid;}
+.aspect-square{aspect-ratio: 1 / 1;}
+.aspect-video{aspect-ratio: var(--aspect-video);}
+.h-2{height: calc(var(--spacing)*2);}
+.h-4{height: calc(var(--spacing)*4);}
+.h-full{height: 100%;}
+.min-h-screen{min-height: 100vh;}
+.w-6{width: calc(var(--spacing)*6);}
+.cursor-pointer{cursor: pointer;}
+.grid-cols-24{grid-template-columns: repeat(24, minmax(0px, 1fr));}
+.items-center{align-items: center;}
+.justify-between{justify-content: space-between;}
+.justify-center{justify-content: center;}
+.gap-0\.5{gap: calc(var(--spacing)*.5);}
+.gap-1{gap: calc(var(--spacing)*1);}
+.gap-2{gap: calc(var(--spacing)*2);}
+.gap-3{gap: calc(var(--spacing)*3);}
+.gap-6{gap: calc(var(--spacing)*6);}
+:where(.space-y-3 > :not(:last-child)){--tw-space-y-reverse: 0; margin-block-start: calc(calc(var(--spacing)*3)*var(--tw-space-y-reverse)); margin-block-end: calc(calc(var(--spacing)*3)*calc(1 - var(--tw-space-y-reverse)));}
+.overflow-hidden{overflow: hidden;}
+.rounded{border-radius: 0.25rem;}
+.rounded-full{border-radius: 3.40282e+38px;}
+.rounded-lg{border-radius: var(--radius-lg);}
+.rounded-sm{border-radius: var(--radius-sm);}
+.rounded-xl{border-radius: var(--radius-xl);}
+.border-b{border-bottom-style: var(--tw-border-style); border-bottom-width: 1px;}
+.border-slate-700{border-color: var(--color-slate-700);}
+.bg-green-500{background-color: var(--color-green-500);}
+.bg-green-700{background-color: var(--color-green-700);}
+.bg-green-900{background-color: var(--color-green-900);}
+.bg-orange-500{background-color: var(--color-orange-500);}
+.bg-red-500{background-color: var(--color-red-500);}
+.bg-slate-700{background-color: var(--color-slate-700);}
+.bg-slate-800{background-color: var(--color-slate-800);}
+.bg-slate-900{background-color: var(--color-slate-900);}
+.bg-yellow-500{background-color: var(--color-yellow-500);}
+.bg-yellow-600{background-color: var(--color-yellow-600);}
+.p-6{padding: calc(var(--spacing)*6);}
+.px-3{padding-inline: calc(var(--spacing)*3);}
+.px-6{padding-inline: calc(var(--spacing)*6);}
+.py-1{padding-block: calc(var(--spacing)*1);}
+.py-4{padding-block: calc(var(--spacing)*4);}
+.text-6xl{font-size: var(--text-6xl); line-height: var(--tw-leading,var(--text-6xl--line-height));}
+.text-sm{font-size: var(--text-sm); line-height: var(--tw-leading,var(--text-sm--line-height));}
+.text-xl{font-size: var(--text-xl); line-height: var(--tw-leading,var(--text-xl--line-height));}
+.text-xs{font-size: var(--text-xs); line-height: var(--tw-leading,var(--text-xs--line-height));}
+.font-bold{--tw-font-weight: var(--font-weight-bold); font-weight: var(--font-weight-bold);}
+.font-semibold{--tw-font-weight: var(--font-weight-semibold); font-weight: var(--font-weight-semibold);}
+.text-slate-300{color: var(--color-slate-300);}
+.text-slate-400{color: var(--color-slate-400);}
+.text-slate-500{color: var(--color-slate-500);}
+.text-white{color: var(--color-white);}
+@media (hover: hover){.hover\:ring-2:hover{--tw-ring-shadow: var(--tw-ring-inset,)0 0 0 calc(2px + var(--tw-ring-offset-width))var(--tw-ring-color,currentcolor); box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);}}
+@media (hover: hover){.hover\:ring-white:hover{--tw-ring-color: var(--color-white);}}
+@media (min-width: 48rem){.md\:grid-cols-2{grid-template-columns: repeat(2, minmax(0px, 1fr));}}

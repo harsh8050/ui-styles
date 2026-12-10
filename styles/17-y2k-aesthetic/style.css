@@ -1,0 +1,51 @@
+/* 17 - Y2K Aesthetic */
+:root {
+  --color-purple-600: oklch(55.8% .288 302.321);
+  --color-pink-500: oklch(65.6% .241 354.308);
+  --color-white: #fff;
+  --container-5xl: 64rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75/1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2/1.5);
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+  --tracking-widest: .1em;
+  --radius-3xl: 1.5rem;
+}
+
+.mx-auto{margin-inline: auto;}
+.my-2{margin-block: calc(var(--spacing)*2);}
+.mb-2{margin-bottom: calc(var(--spacing)*2);}
+.mb-4{margin-bottom: calc(var(--spacing)*4);}
+.grid{display: grid;}
+.min-h-screen{min-height: 100vh;}
+.w-full{width: 100%;}
+.max-w-5xl{max-width: var(--container-5xl);}
+.gap-8{gap: calc(var(--spacing)*8);}
+.rounded-3xl{border-radius: var(--radius-3xl);}
+.rounded-full{border-radius: 3.40282e+38px;}
+.p-6{padding: calc(var(--spacing)*6);}
+.px-4{padding-inline: calc(var(--spacing)*4);}
+.py-3{padding-block: calc(var(--spacing)*3);}
+.py-8{padding-block: calc(var(--spacing)*8);}
+.py-12{padding-block: calc(var(--spacing)*12);}
+.text-center{text-align: center;}
+.text-2xl{font-size: var(--text-2xl); line-height: var(--tw-leading,var(--text-2xl--line-height));}
+.text-6xl{font-size: var(--text-6xl); line-height: var(--tw-leading,var(--text-6xl--line-height));}
+.text-7xl{font-size: var(--text-7xl); line-height: var(--tw-leading,var(--text-7xl--line-height));}
+.text-xl{font-size: var(--text-xl); line-height: var(--tw-leading,var(--text-xl--line-height));}
+.font-black{--tw-font-weight: var(--font-weight-black); font-weight: var(--font-weight-black);}
+.font-bold{--tw-font-weight: var(--font-weight-bold); font-weight: var(--font-weight-bold);}
+.tracking-widest{--tw-tracking: var(--tracking-widest); letter-spacing: var(--tracking-widest);}
+.text-pink-500{color: var(--color-pink-500);}
+.text-purple-600{color: var(--color-purple-600);}
+.text-white{color: var(--color-white);}
+.text-white\/90{color: rgba(255, 255, 255, 0.9);}
+@supports (color:color-mix(in lab,red,red)){.text-white\/90{color: color-mix(in oklab,var(--color-white)90%,transparent);}}
+@media (min-width: 40rem){.sm\:px-8{padding-inline: calc(var(--spacing)*8);}}
+@media (min-width: 48rem){.md\:grid-cols-3{grid-template-columns: repeat(3, minmax(0px, 1fr));}}

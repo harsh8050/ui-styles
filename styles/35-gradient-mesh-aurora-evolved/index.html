@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradient Mesh / Aurora Evolved</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="min-h-screen demo-root relative overflow-hidden">
+<style>
+      @keyframes aurora { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    </style>
+<div class="absolute inset-0" style="background: linear-gradient(-45deg, rgb(0, 255, 255), rgb(255, 0, 255), rgb(255, 255, 0), rgb(0, 102, 255), rgb(0, 255, 102), rgb(255, 107, 107)) 0% 0% / 400% 400%; animation: 15s ease 0s infinite normal none running aurora;"></div>
+<div class="absolute inset-0 backdrop-blur-3xl" style="background: rgba(255, 255, 255, 0.1);"></div>
+<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8"><header class="py-8"><nav class="relative flex justify-between items-center "><span class="text-2xl font-bold text-white drop-shadow-lg">Prism</span><div class="hidden sm:flex items-center gap-4 text-white/80 hover:text-white"><a href="#" class="hover:opacity-80 transition-opacity">Work</a><a href="#" class="hover:opacity-80 transition-opacity">Services</a><a href="#" class="hover:opacity-80 transition-opacity">Contact</a></div><button class="sm:hidden p-2" aria-label="Toggle menu" style="color: white;"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav></header><section class="py-24 text-center"><div class="text-6xl md:text-8xl font-bold text-white mb-8 drop-shadow-lg">Color is<br>everything</div><p class="text-xl text-white/80 max-w-xl mx-auto mb-12">We craft visual experiences that captivate, engage, and inspire. Let's paint something beautiful together.</p><div class="flex gap-4 justify-center"><button class="px-8 py-4 bg-white text-gray-900 rounded-full font-semibold shadow-xl hover:scale-105 transition-transform">Start a Project</button><button class="px-8 py-4 bg-white/20 text-white rounded-full font-semibold backdrop-blur border border-white/30 hover:bg-white/30 transition-colors">View Work</button></div></section><section class="py-16"><div class="grid md:grid-cols-3 gap-6"><div class="p-8 rounded-3xl backdrop-blur" style="background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.2);"><h3 class="text-2xl font-semibold text-white mb-2">Brand Identity</h3><p class="text-white/60">50+ projects</p></div><div class="p-8 rounded-3xl backdrop-blur" style="background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.2);"><h3 class="text-2xl font-semibold text-white mb-2">Web Design</h3><p class="text-white/60">80+ sites</p></div><div class="p-8 rounded-3xl backdrop-blur" style="background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.2);"><h3 class="text-2xl font-semibold text-white mb-2">Motion</h3><p class="text-white/60">30+ videos</p></div></div></section></div>
+</div>
+</body>
+</html>
